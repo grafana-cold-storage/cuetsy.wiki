@@ -309,6 +309,7 @@ MyUnion: 1 | 2 | 3 | 4 | 5 | 6 @cuetsy(kind="type")
 MyInterface: {
   typeUnion: MyUnion
   typeUnionWithDefault: MyUnion & (*1 | _)
+  typeUnionValue: MyUnion & 1
 } @cuetsy(kind="interface")
 ```
 
@@ -320,6 +321,7 @@ export type MyUnion = 1 | 2 | 3 | 4 | 5 | 6;
 
 export interface MyInterface {
   typeUnion: MyUnion;
+  typeUnionValue: 1;
   typeUnionWithDefault: MyUnion;
 }
 
