@@ -161,7 +161,7 @@ MyInterface: {
   enum:          MyEnum
   enumWithValue: MyEnum & "foo"
   unionEnums:    (MyEnum & "foo") | (MyEnum & "bar")
-}
+} @cuetsy(kind="interface")
 ```
 
 </td>
@@ -239,7 +239,7 @@ MyEnum: "foo" | "bar" | "baz" @cuetsy(kind="enum")
 MyInterface: {
   enumWithDefault: MyEnum & (*"foo" | _)
   union:           MyEnum | *"foo"
-}
+} @cuetsy(kind="interface")
 ```
 
 </td>
@@ -266,3 +266,70 @@ export const defaultMyInterface: Partial<MyInterface> = {
 </td>
 </tr>
 </table>
+
+# Union Types
+
+| CUE                                                                        | TypeScript                                                                                   | `@cuetsy(kind)` |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | --------------------- |
+| [Disjunction](https://cuelang.org/docs/tutorials/tour/types/disjunctions/) | [Union Type](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#union-types) | `type`                |
+
+Union types are expressed in CUE and TypeScript nearly the same way, namely a
+series of disjunctions (`a | b | c`):
+
+<table>
+<tr><th>CUE</th><th>TypeScript</th></tr>
+<tr>
+<td>
+
+```cue
+MyUnion: 1 | 2 | 3 | 4 | 5 | 6 @cuetsy(kind="type")
+```
+
+</td>
+<td>
+
+```typescript
+export type MyUnion = 1 | 2 | 3 | 4 | 5 | 6;
+```
+
+</td>
+</tr>
+</table>
+
+## Using union types in interfaces
+
+<table>
+<tr><th>CUE</th><th>TypeScript</th></tr>
+<tr>
+<td>
+
+```cue
+MyUnion: 1 | 2 | 3 | 4 | 5 | 6 @cuetsy(kind="type")
+
+MyInterface: {
+  typeUnion: MyUnion
+  typeUnionWithDefault: MyUnion & (*1 | _)
+} @cuetsy(kind="interface")
+```
+
+</td>
+<td>
+
+```typescript
+export type MyUnion = 1 | 2 | 3 | 4 | 5 | 6;
+
+export interface MyInterface {
+  typeUnion: MyUnion;
+  typeUnionWithDefault: MyUnion;
+}
+
+export const defaultMyInterface = {
+  typeUnionWithDefault: 1,
+}
+```
+
+</td>
+</tr>
+</table>
+
+Defaults in union types are using the same pattern than enums.
