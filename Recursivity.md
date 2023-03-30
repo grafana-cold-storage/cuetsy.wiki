@@ -7,9 +7,9 @@ Cuetsy allows structural cycles based on the same rules than [Cuelang](https://c
 
 ```cue
 Recursive: {
-  simpleNode: null | Recursive
-  list: [...Recursive]
-  map: [string]: Recursive
+  simpleNode:    null | Recursive
+  list:          [...Recursive]
+  map:           [string]: Recursive
   optionalNode?: Recursive
 } @cuetsy(kind="interface")
 ```
