@@ -30,6 +30,6 @@ export interface Recursive {
 </tr>
 </table>
 
-In the example, `simpleNode` is a union with a `null` value. It's necessary to add the stop condition. Otherwise, cue fails in the validation step.
+In the example, `simpleNode` is a union with a `null` value that it's necessary to add to have the stop condition. Otherwise, cue fails in the validation step.
 
 Lists, maps and optionals could be null by default and its why `null` isn't necessary here.
